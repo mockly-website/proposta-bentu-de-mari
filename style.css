@@ -223,6 +223,11 @@ section.cielo{padding:0}
   .arrivo .lampadine i{animation:lampo .9s calc(.15s + var(--n)*55ms) ease-out backwards}
   .arrivo h1{animation:sorge 2.2s 2.7s var(--esce) backwards}
   .arrivo .sotto,.arrivo .barra{animation:appare 1.2s 3.9s ease-out backwards}
+  /* in orizzontale la foto quasi non si muove: nome e menu arrivano subito */
+  @media (min-width:600px) and (orientation:landscape){
+    .arrivo h1{animation-duration:1.2s;animation-delay:.3s}
+    .arrivo .sotto,.arrivo .barra{animation-duration:.8s;animation-delay:.9s}
+  }
   @keyframes alza{from{translate:0 var(--giu,0)}}
   @keyframes accendi{from{opacity:.82}}
   @keyframes lampo{0%{opacity:0}35%{opacity:1}100%{opacity:0}}
