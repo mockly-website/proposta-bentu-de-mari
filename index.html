@@ -26,22 +26,22 @@
   <button class="apri" type="button" aria-haspopup="dialog" aria-controls="menu" aria-label="Menu"><span>Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 7h22M1 17h22"/></svg></button>
 </header>
 
-<dialog class="menu" id="menu" aria-label="Menu del sito">
-  <div class="cima"><span class="nome">Bentu de Mari</span><button class="chiudi" type="button">Chiudi<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
+<dialog class="menu" id="menu" autofocus tabindex="-1" aria-label="Menu del sito">
+  <button class="chiudi" type="button">Chiudi<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
   <nav aria-label="Tutte le sezioni">
     <ul class="grandi">
       <li><a href="#feste">Matrimoni</a></li>
       <li><a href="#ristorante">Ristorante</a></li>
       <li><a href="#dove">Dove siamo</a></li>
     </ul>
-    <div class="luoghi"><h2>Gli spazi</h2>
-    <ul>
-      <li><a href="#giardino"><img src="foto/giardino-700.webp" width="64" height="64" loading="lazy" alt="">Il giardino</a></li>
-      <li><a href="#oliveto"><img src="foto/oliveto-giorno-700.webp" width="64" height="64" loading="lazy" alt="">L’oliveto</a></li>
-      <li><a href="#piscina"><img src="foto/piscina-notte-640.webp" width="64" height="64" loading="lazy" alt="">La piscina</a></li>
-      <li><a href="#terrazza"><img src="foto/terrazza-notte-640.webp" width="64" height="64" loading="lazy" alt="">La terrazza</a></li>
-      <li><a href="#sale"><img src="foto/sala-700.webp" width="64" height="64" loading="lazy" alt="">Le sale</a></li>
-    </ul></div>
+    <h2>Gli spazi</h2>
+    <ul class="luoghi">
+      <li><a href="#giardino">Il giardino</a></li>
+      <li><a href="#oliveto">L’oliveto</a></li>
+      <li><a href="#piscina">La piscina</a></li>
+      <li><a href="#terrazza">La terrazza</a></li>
+      <li><a href="#sale">Le sale</a></li>
+    </ul>
   </nav>
   <p class="azioni"><a class="lume" href="#data">Chiedi una data</a><a class="chiama" href="tel:+393486401605">Chiama 348 640 1605</a></p>
 </dialog>
@@ -113,11 +113,20 @@
     <div><dt>Quanti possiamo essere?</dt><dd>Da 20 a 600 persone.</dd></div>
     <div><dt>E se piove?</dt><dd>Le sale interne arrivano a 350 posti.</dd></div>
     <div><dt>Quanto costa?</dt><dd>I menù di nozze partono da 85&nbsp;€. Si cambiano secondo i vostri gusti e la stagione.</dd></div>
-    <div><dt>E chi è vegetariano, vegano o celiaco?</dt><dd>Ci sono menù dedicati.</dd></div>
-    <div><dt>Possiamo portare la torta?</dt><dd>Sì, senza sovrapprezzo. Oppure la preparano loro.</dd></div>
     <div><dt>Fino a che ora?</dt><dd>Fino alle tre di notte.</dd></div>
-    <div><dt>Chi organizza il resto?</dt><dd>Possono occuparsi anche di allestimenti, musica, fotografia, trasporto e animazione per i bambini.</dd></div>
     <div><dt>Come si arriva?</dt><dd>In auto, con parcheggio interno. L’accesso è adatto anche a chi ha una disabilità. Non ci sono camere.</dd></div>
+  </dl>
+</section>
+
+<section class="feste compreso" id="compreso">
+  <h2>Cosa è compreso</h2>
+  <dl>
+    <div><dt>Il posto</dt><dd>Tutto per voi: si ospita un solo evento al giorno.</dd></div>
+    <div><dt>La torta</dt><dd>Potete portare la vostra senza sovrapprezzo, oppure la preparano loro.</dd></div>
+    <div><dt>Vegetariani, vegani, celiaci</dt><dd>Ci sono menù dedicati. <span class="dafare">Prezzo da confermare</span></dd></div>
+    <div><dt>I bambini</dt><dd>Menù e prezzo per età. <span class="dafare">Da confermare</span></dd></div>
+    <div><dt>Acqua, vino e bevande</dt><dd>Quali sono nel menù e quali si pagano a parte. <span class="dafare">Da confermare</span></dd></div>
+    <div><dt>Musica, foto, allestimenti</dt><dd>Possono occuparsene loro, insieme a trasporto e animazione per i bambini. <span class="dafare">Costi da confermare</span></dd></div>
   </dl>
 </section>
 
@@ -127,17 +136,27 @@
 </section>
 
 <section class="data" id="data">
-  <h2>Chiedete una data</h2>
+  <div class="sfondi" aria-hidden="true">
+    <img data-posto="oliveto" class="qui" src="foto/oliveto-sera-1000.webp" srcset="foto/oliveto-sera-1000.webp 1000w, foto/oliveto-sera.webp 1800w" sizes="100vw" width="1800" height="2398" loading="lazy" alt="">
+    <img data-posto="giardino" src="foto/giardino.webp" width="1157" height="868" loading="lazy" alt="">
+    <img data-posto="piscina" src="foto/piscina-notte.webp" width="1024" height="1024" loading="lazy" alt="">
+    <img data-posto="terrazza" src="foto/terrazza-notte.webp" width="1024" height="1024" loading="lazy" alt="">
+    <img data-posto="sale" src="foto/sala.webp" width="1200" height="1600" loading="lazy" alt="">
+  </div>
+  <h2 id="t-data">Chiedete una data</h2>
   <form id="modulo">
     <p class="frase">
-      Buongiorno, vorremmo festeggiare
-      <span class="campo"><label for="tipo">Che cosa festeggiate</label><select id="tipo"><option>un matrimonio</option><option>una cerimonia</option><option>un compleanno</option><option>un evento aziendale</option><option>un altro evento</option></select></span>
-      da voi, verso
-      <span class="campo"><label for="quando">Quando</label><input id="quando" type="text" placeholder="giugno 2027" autocomplete="off" maxlength="40"></span>,
-      in
-      <span class="campo corto"><label for="quanti">Quanti invitati</label><input id="quanti" type="text" inputmode="numeric" placeholder="120" autocomplete="off" maxlength="4"></span>
-      persone.
+      <span class="inizio"><span>Buongiorno, vorremmo organizzare</span> <span class="pezzo"><span class="campo"><select id="tipo" required><option>un matrimonio</option><option>una cerimonia</option><option>un compleanno</option><option>un evento aziendale</option><option value="una cena di gruppo">una cena di gruppo</option><option>un altro evento</option></select><label for="tipo">Che cosa, <b>obbligatorio</b></label></span><span class="virgola">,</span></span></span>
+      <span class="pezzo se-evento">verso <span class="campo"><input id="quando" type="text" required placeholder="es. giugno 2027" autocomplete="off" maxlength="40"><label for="quando">Anche solo il mese, <b>obbligatorio</b></label></span><span class="virgola">,</span></span>
+      <span class="pezzo se-cena" hidden>il <span class="campo"><input id="giorno" type="date" required><label for="giorno">Che giorno, <b>obbligatorio</b></label></span></span>
+      <span class="pezzo se-cena" hidden>alle <span class="campo corto"><select id="ora" required><option>19:30</option><option>20:00</option><option selected>20:30</option><option>21:00</option><option>21:30</option></select><label for="ora">A che ora, <b>obbligatorio</b></label></span><span class="virgola">,</span></span>
+      <span class="pezzo">in <span class="campo corto"><input id="quanti" type="text" required inputmode="numeric" placeholder="es. 120" autocomplete="off" maxlength="4"><label for="quanti">Quanti, <b>obbligatorio</b></label></span> persone.</span>
     </p>
+    <p class="frase piu">
+      <span class="pezzo se-evento"><span>Ci piacerebbe stare</span> <span class="campo largo"><select id="posto"><option value="">dove ci consigliate voi</option><option value="oliveto">nell’oliveto</option><option value="giardino">in giardino</option><option value="piscina">accanto alla piscina</option><option value="terrazza">in terrazza</option><option value="sale">nelle sale</option></select><label for="posto">In quale spazio, <i>facoltativo</i></label></span><span class="virgola">.</span></span>
+      <span class="pezzo se-cena" hidden><span>A tavola avremo</span> <span class="campo largo"><input id="allergie" type="text" placeholder="es. un celiaco, due bambini" autocomplete="off" maxlength="80"><label for="allergie">Allergie, intolleranze o bambini, <i>facoltativo</i></label></span><span class="virgola">.</span></span>
+    </p>
+    <p class="avviso" id="avviso" role="status"></p>
     <p class="invio"><a class="lume" id="wa" href="https://wa.me/393486401605">Scrivi su WhatsApp</a></p>
     <p class="oppure">Il messaggio si apre già scritto e lo inviate voi. Se preferite, <a id="mail" href="mailto:bentudemari@gmail.com">mandatelo per e-mail</a> o chiamate il <a href="tel:+393486401605">348 640 1605</a>.</p>
     <p class="nota">Bozza: che questo numero sia anche su WhatsApp è da confermare con i titolari.</p>
