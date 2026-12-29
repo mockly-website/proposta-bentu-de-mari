@@ -107,10 +107,21 @@ section.cielo{padding:0}
 .foto img{flex:0 0 82%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start}
 
 /* ---------- Domande ---------- */
-.feste dl{margin-top:1.75rem;border-bottom:1px solid var(--riga)}
-.feste dl>div{padding:1.05rem 0 1.15rem;border-top:1px solid var(--riga)}
-.feste dt{font-weight:700;font-size:1.1875rem;line-height:1.3}
-.feste dd{margin-top:.2rem;max-width:32em}
+/* Scacchiera: una foto, una cifra; i lati si scambiano a ogni riga */
+.feste{padding-inline:0;padding-bottom:0}
+.feste h2{padding-inline:var(--lato)}
+.cifre{margin-top:2rem}
+.cifre li{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cifre li>*{aspect-ratio:1;width:100%;height:100%}
+.cifre img{object-fit:cover;object-position:50% 80%}
+.cifre li:nth-child(2) img{object-position:50% 0}
+.cifre p{display:grid;place-content:center;text-align:center;font-size:1.25rem;line-height:1.2}
+.cifre b{display:block;font:300 min(13.5vw,6rem)/1.05 Imbue,serif;white-space:nowrap}
+.cifre li:nth-child(even) img{order:1}
+.compreso>img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-top:1.75rem}
+.compreso>div{margin-top:1.75rem}
+.compreso li{font:300 2.125rem/1.1 Imbue,serif;padding-block:.35rem;text-wrap:balance}
+.compreso h3{margin:1.75rem 0 .4rem;font:700 1.4375rem/1.3 Ysabeau,sans-serif;color:var(--cobalto)}
 .voce{background:var(--notte);color:#fff}
 .voce img{width:100%;aspect-ratio:3/2;object-fit:cover}
 .voce blockquote{margin-top:1.75rem;font:300 clamp(2.75rem,6vw,8rem)/.98 Imbue,serif;text-wrap:balance}
@@ -128,7 +139,6 @@ section.cielo{padding:0}
 .avviso{margin-top:1.25rem;font-weight:700;color:var(--lume)}
 .avviso:empty{margin:0}
 [hidden]{display:none!important}
-.dafare{display:inline-block;color:var(--cobalto);font-weight:700}
 /* Una frase da completare: ogni pezzo va a capo intero, con la sua spiegazione sotto la riga */
 .frase,.inizio{display:flex;flex-wrap:wrap;align-items:baseline;gap:.42em .26em;max-width:none}
 .inizio{flex:0 0 100%}
@@ -218,9 +228,16 @@ section.cielo{padding:0}
   .foto.gira img:nth-child(2):last-child{grid-area:1/1/3/2}
   .foto.pari{grid-template:minmax(0,1fr)/repeat(2,minmax(0,1fr));aspect-ratio:3/1}
   .foto.pari img:nth-child(n){grid-area:auto}
-  .feste dl{margin-top:3vw}
-  .feste dl>div{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:baseline}
-  .feste dd{margin:0}
+  .cifre{display:grid;grid-template-columns:1fr 1fr;margin-top:3.5vw}
+  .cifre p{font-size:clamp(1.25rem,1.7vw,2.25rem)}
+  .cifre b{font-size:7vw}
+  .cifre li:nth-child(n) img{order:0}
+  .cifre li:nth-child(n+3) img{order:1}
+  .compreso{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:2.5vw 4vw}
+  .compreso>img{grid-area:1/2/3/3;height:100%;margin:0;aspect-ratio:1;min-height:0}
+  .compreso>div{margin:0}
+  .compreso li{font-size:clamp(2.125rem,3.2vw,4.25rem)}
+  .compreso h3{margin-top:2.5vw;font-size:clamp(1.4375rem,1.8vw,2.25rem)}
   .voce,.rosa,.dove{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
   .voce img,.dove>img{aspect-ratio:1}
   .voce blockquote,.rosa>div,.dove>div{margin-top:0}
@@ -232,11 +249,7 @@ section.cielo{padding:0}
 @media (min-width:1000px){
   body{font-size:clamp(1.125rem,.75rem + .55vw,1.625rem)}
   .foto.pari{aspect-ratio:2.9/1}
-  .feste{display:grid;grid-template-columns:1fr 2fr;gap:var(--gap);align-items:start}
-  .feste h2{position:sticky;top:7rem;font-size:clamp(3.75rem,6vw,9rem)}
-  .feste dl{margin-top:.6vw}
-  .feste dl>div{padding-block:1.25rem 1.35rem}
-  .feste dt,.carta h4{font-size:1.15em}
+  .carta h4{font-size:1.15em}
   .voce{grid-template-columns:2fr 1fr;gap:4vw}
   .voce img{aspect-ratio:3/2}
   .voce blockquote{font-size:4.6vw}
@@ -280,5 +293,4 @@ section.cielo{padding:0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media (forced-colors:active){.lume,.prenota{border:2px solid}}
-.compreso{padding-top:0}
 
